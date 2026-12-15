@@ -4,7 +4,12 @@
 #include <common/pto_tileop.hpp>
 #include <cstdint>
 #include <type_traits>
-#include "basic_op/rope/rope_tail.hpp"
+
+inline __bf16 rope_xor_float_bf16(float value) {
+    uint32_t bits = __builtin_bit_cast(uint32_t, value);
+    bits += 0x7fffU + ((bits >> 16) & 1U);
+    return __builtin_bit_cast(__bf16, static_cast<uint16_t>(bits >> 16));
+}
 
 // XOR-indexed GM gather, NOT a register butterfly shuffle. Keep this separate
 // from the scalar correctness baseline until target-side numerical validation.
@@ -48,7 +53,7 @@ void rope_xor_gather(const In *x, const float *cos, const float *sin,
         // Scalar prefix preserves the baseline's output conversion exactly.
         for (int j = 0; j < D - 64; ++j) {
             if constexpr (std::is_same_v<In, Out>) y[base + j] = x[base + j];
-            else y[base + j] = rope_float_bf16(x[base + j]);
+            else y[base + j] = rope_xor_float_bf16(x[base + j]);
         }
         GX gx(const_cast<In *>(x) + base + D - 64, 1, 64);
         GY gy(y + base + D - 64, 1, 64);
