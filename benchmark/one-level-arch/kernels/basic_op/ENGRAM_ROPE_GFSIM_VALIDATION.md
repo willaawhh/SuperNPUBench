@@ -20,8 +20,12 @@ is outside `tokens * H`.
 | KV, T32 H2 D64 | 29,069 | `gfsim-20261215-084705-e8fd841a64b3` |
 | inverse, T32 H2 D64 | 27,773 | `gfsim-20261215-084717-50bd731e97a9` |
 
-Validated source SHA-256:
+Pre-relocation validated source SHA-256:
 `3d25d3ca609dcf4c7b277c0432365e7d0144f40b25d690399dac4ba7bc6eb6a9`.
+The current file SHA-256 is
+`9cdeae58ec5c700f5510794a080119d293aa19149cea30e1e0ca92c307efaa31`;
+the only change is the include path from `solution/rope/rope_tail.hpp` to
+`basic_op/rope/rope_tail.hpp`.
 
 ### `engram/engram_gate_fwd.hpp`
 
