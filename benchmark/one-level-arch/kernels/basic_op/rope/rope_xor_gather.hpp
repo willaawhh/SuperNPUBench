@@ -4,7 +4,7 @@
 #include <common/pto_tileop.hpp>
 #include <cstdint>
 #include <type_traits>
-#include "solution/rope/rope_tail.hpp"
+#include "basic_op/rope/rope_tail.hpp"
 
 // XOR-indexed GM gather, NOT a register butterfly shuffle. Keep this separate
 // from the scalar correctness baseline until target-side numerical validation.
